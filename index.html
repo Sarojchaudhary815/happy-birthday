@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy birthday</title>
+<meta name="claude:search" content="An animated birthday surprise page. The visitor opens a wrapped gift box to reveal a burgundy smartphone gift, then scrolls to a polaroid photo, a cake whose candles they blow out, and a typed birthday message, with confetti, balloons, hearts and fireworks throughout. Like a digital birthday e-card or surprise gift reveal.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0710;--wine:#7a1530;--wine2:#4a0c1d;--rose:#f6b9a8;--gold:#ffcf6b;--ink:#fff4ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#4a0c1d,var(--bg) 65%) fixed;color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;text-align:center}
+h2{font:400 clamp(42px,9vw,72px)/1.1 "Great Vibes",cursive;margin:0 0 8px;color:var(--gold);text-shadow:0 0 22px #ffcf6b66}
+section{position:relative;z-index:2;min-height:100vh;padding:64px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+button{font:600 16px Poppins,sans-serif;color:#3a0716;background:linear-gradient(180deg,#ffe29a,var(--gold));border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;box-shadow:0 6px 0 #b7862a,0 10px 30px #ffcf6b55;margin:8px}
+button:active{transform:translateY(3px);box-shadow:0 3px 0 #b7862a}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{font-size:13px;opacity:.7;margin:6px 0}
+#stars,#fx{position:fixed;inset:0;pointer-events:none}#fx{z-index:20}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- 1. GIFT -->
+<style>
+#gift h1{font:400 clamp(46px,11vw,88px)/1.05 "Great Vibes",cursive;margin:0;color:var(--gold);text-shadow:0 0 30px #ffcf6b88,0 4px 0 #7a1530}
+.who{font:400 clamp(34px,8vw,58px)/1.2 "Great Vibes",cursive;color:var(--rose);outline:none;border-bottom:2px dashed #ffffff30;padding:0 12px;min-width:3ch;display:inline-block}
+.stage{position:relative;width:min(340px,86vw);height:400px;margin:18px auto 0}
+.box{position:absolute;left:50%;bottom:20px;width:210px;height:170px;transform:translateX(-50%);animation:wobble 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes wobble{0%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-4deg)}20%{transform:translateX(-50%) rotate(4deg)}30%{transform:translateX(-50%) rotate(0)}}
+.base{position:absolute;inset:40px 10px 0;background:linear-gradient(135deg,#a11e44,#6a0f27);border-radius:8px;box-shadow:inset 0 -14px 0 #0003,0 20px 40px #000a}
+.base::before,.lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#e7b04a,#ffe29a,#e7b04a)}
+.lid{position:absolute;left:0;right:0;top:0;height:50px;background:linear-gradient(135deg,#b82a52,#7a1530);border-radius:8px;box-shadow:0 6px 10px #0005;transition:transform 1s cubic-bezier(.3,1.6,.5,1),opacity 1s .6s}
+.bow{position:absolute;left:50%;top:-44px;width:110px;height:50px;transform:translateX(-50%)}
+.bow i{position:absolute;top:0;width:52px;height:44px;border:12px solid #ffd77f;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.bow i:first-child{left:0;transform:rotate(-20deg)}.bow i:last-child{right:0;transform:rotate(20deg)}
+.bow b{position:absolute;left:50%;top:18px;width:24px;height:24px;transform:translateX(-50%);background:#ffe29a;border-radius:50%}
+.opened .box{animation:none}
+.opened .lid{transform:translateY(-260px) rotate(-35deg);opacity:0}
+.rays{position:absolute;left:50%;bottom:90px;width:600px;height:600px;margin-left:-300px;margin-bottom:-300px;background:repeating-conic-gradient(#ffcf6b33 0 8deg,transparent 8deg 20deg);border-radius:50%;opacity:0;transform:scale(.2);transition:opacity 1s,transform 1.2s;-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%);pointer-events:none}
+.opened .rays{opacity:1;transform:scale(1);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:absolute;left:50%;bottom:60px;width:150px;height:300px;margin-left:-75px;perspective:900px;opacity:0;transform:translateY(80px) scale(.3);transition:transform 1.4s cubic-bezier(.2,1.4,.4,1) .4s,opacity .6s .4s;z-index:3}
+.opened .phone{opacity:1;transform:translateY(-70px) scale(1)}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:turn 7s ease-in-out 2s infinite}
+@keyframes turn{0%,35%{transform:rotateY(0)}50%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face svg{width:100%;height:100%;filter:drop-shadow(0 20px 30px #000b)}
+.gtxt{opacity:0;transform:translateY(20px);transition:1s 1.6s}
+.opened .gtxt{opacity:1;transform:none}
+.gtxt h3{margin:0;font-size:clamp(22px,5vw,30px);font-weight:700;background:linear-gradient(90deg,#ffe29a,#f6b9a8,#ffe29a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtxt p{margin:4px 0 0;opacity:.85}
+#openBtn{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.opened #openBtn{display:none}
+</style>
+<section id="gift">
+<h1>Happy Birthday</h1>
+<div class="who" id="nm" contenteditable="true" spellcheck="false">Dear Friend</div>
+<p class="hint" id="nmHint">Tap the name to type it</p>
+<div class="stage" id="stage">
+<div class="rays"></div>
+<div class="phone">
+<div class="flip">
+<div class="face back">
+<svg viewBox="0 0 150 300">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b2a43"/><stop offset=".5" stop-color="#6d1428"/><stop offset="1" stop-color="#4a0b1b"/></linearGradient>
+<linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="#c9a0a6"/><stop offset=".5" stop-color="#5a1424"/><stop offset="1" stop-color="#c9a0a6"/></linearGradient>
+<radialGradient id="ln"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".45" stop-color="#0a0a12"/><stop offset=".8" stop-color="#1b1b22"/><stop offset="1" stop-color="#777"/></radialGradient></defs>
+<rect x="2" y="2" width="146" height="296" rx="26" fill="url(#fr)"/>
+<rect x="5" y="5" width="140" height="290" rx="23" fill="url(#bg)"/>
+<rect x="5" y="12" width="140" height="66" rx="14" fill="#5c1022" opacity=".9"/>
+<rect x="5" y="12" width="140" height="66" rx="14" fill="none" stroke="#ffffff22"/>
+<rect x="12" y="17" width="72" height="56" rx="16" fill="#4a0c1b" stroke="#ffffff18"/>
+<circle cx="31" cy="32" r="12" fill="#2a0610"/><circle cx="31" cy="32" r="9" fill="url(#ln)"/>
+<circle cx="31" cy="58" r="12" fill="#2a0610"/><circle cx="31" cy="58" r="9" fill="url(#ln)"/>
+<circle cx="63" cy="45" r="12" fill="#2a0610"/><circle cx="63" cy="45" r="9" fill="url(#ln)"/>
+<circle cx="100" cy="30" r="5" fill="#ffe9c4"/><circle cx="100" cy="58" r="4" fill="#1a1a1a"/>
+<path d="M5 90 L145 20 L145 60 L5 130Z" fill="#fff" opacity=".07"/>
+<text x="75" y="270" text-anchor="middle" fill="#f6b9a8" font-family="Poppins" font-size="9" letter-spacing="1" opacity=".8">iPhone 18 Pro</text>
+</svg>
+</div>
+<div class="face front">
+<svg viewBox="0 0 150 300">
+<defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset=".5" stop-color="#8a1c3a"/><stop offset="1" stop-color="#2a0712"/></linearGradient></defs>
+<rect x="2" y="2" width="146" height="296" rx="26" fill="url(#fr)"/>
+<rect x="6" y="6" width="138" height="288" rx="22" fill="#000"/>
+<rect x="9" y="9" width="132" height="282" rx="20" fill="url(#sc)"/>
+<rect x="55" y="15" width="40" height="11" rx="5.5" fill="#000"/>
+<text x="75" y="52" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="9" opacity=".85">Monday</text>
+<text x="75" y="88" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="600" font-size="34">12:00</text>
+<text x="75" y="160" text-anchor="middle" fill="#ffe29a" font-family="Great Vibes" font-size="26">Happy</text>
+<text x="75" y="188" text-anchor="middle" fill="#ffe29a" font-family="Great Vibes" font-size="26">Birthday</text>
+<text x="75" y="215" text-anchor="middle" font-size="18">🎂</text>
+<rect x="50" y="280" width="50" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="box" id="box"><div class="base"></div><div class="lid"><div class="bow"><i></i><i></i><b></b></div></div></div>
+</div>
+<button id="openBtn">Open your gift 🎁</button>
+<div class="gtxt">
+<h3>Your new iPhone 18 Pro</h3>
+<p>in Burgundy, just for you ❤️</p>
+<button id="next" style="margin-top:18px">There's more ↓</button>
+</div>
+</section>
+
+<!-- 2. PHOTO -->
+<style>
+#photo{min-height:auto;padding-top:40px}
+.polaroid{position:relative;background:#fffaf5;padding:14px 14px 64px;border-radius:6px;width:min(340px,82vw);box-shadow:0 30px 60px #000c;transform:rotate(-3deg);animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) translateY(-8px)}}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:2px}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;font:400 32px "Great Vibes",cursive;color:#7a1530}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:#ffcf6bbb;transform:rotate(-4deg)}
+.glow{position:absolute;inset:-40px;background:radial-gradient(circle,#ff6b8a55,transparent 65%);z-index:-1;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.6}}
+.heart{position:fixed;bottom:-40px;font-size:22px;animation:float linear forwards;pointer-events:none;z-index:3}
+@keyframes float{to{transform:translateY(-110vh) translateX(var(--dx)) rotate(var(--r));opacity:0}}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+.quote{max-width:520px;margin:34px auto 0;font-size:18px;opacity:.92}
+</style>
+<section id="photo">
+<h2 class="reveal">The birthday star</h2>
+<div class="reveal" style="position:relative;margin-top:26px">
+<div class="glow"></div>
+<figure class="polaroid" style="margin:0"><div class="tape"></div><img src="friend.jpg" alt="The birthday girl"><figcaption>Forever shining ✨</figcaption></figure>
+</div>
+<p class="quote reveal">Some people make the world brighter just by being in it, and you're one of them. Today is all about you.</p>
+</section>
+
+<!-- 3. CAKE + MESSAGE -->
+<style>
+.cake{position:relative;width:min(290px,78vw);margin:26px auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cake svg{width:100%;display:block;filter:drop-shadow(0 18px 30px #000a)}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .22s ease-in-out infinite alternate;transition:opacity .4s}
+@keyframes flick{to{transform:scale(1.1,.9)}}
+.out .flame{opacity:0}
+.smoke{opacity:0}.out .smoke{animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-44px)}}
+.card{width:min(620px,100%);margin:34px auto 0;background:linear-gradient(160deg,#ffffff16,#ffffff08);border:1px solid #ffcf6b40;border-radius:24px;padding:28px 24px;backdrop-filter:blur(6px);min-height:250px;text-align:left}
+.card p{margin:0 0 14px;font-size:17px}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:-3px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sig{font:400 30px "Great Vibes",cursive;color:var(--rose);text-align:right}
+</style>
+<section id="wish">
+<h2 class="reveal">Make a wish</h2>
+<div class="cake reveal" id="cake" role="button" tabindex="0" aria-label="Blow out the candles">
+<svg viewBox="0 0 300 260">
+<ellipse cx="150" cy="242" rx="140" ry="13" fill="#0005"/>
+<rect x="20" y="226" width="260" height="14" rx="7" fill="#e9d2c4"/>
+<rect x="32" y="150" width="236" height="80" rx="14" fill="#7a1530"/>
+<path d="M32 166q20 20 40 0t40 0 40 0 40 0 40 0 36 0v-8H32z" fill="#fff2ec"/>
+<rect x="58" y="96" width="184" height="60" rx="12" fill="#f6b9a8"/>
+<path d="M58 110q16 15 32 0t32 0 32 0 32 0 32 0 30 0v-6H58z" fill="#fff"/>
+<g fill="#ffcf6b"><circle cx="70" cy="200" r="5"/><circle cx="120" cy="212" r="5"/><circle cx="180" cy="200" r="5"/><circle cx="230" cy="212" r="5"/><circle cx="150" cy="138" r="4"/><circle cx="96" cy="140" r="4"/><circle cx="204" cy="140" r="4"/></g>
+<g id="candles"></g>
+</svg>
+</div>
+<p class="hint" id="ch">Tap the cake to blow out the candles</p>
+<div class="card reveal"><div id="msg"></div><div class="sig" id="sig"></div></div>
+<div style="margin-top:24px"><button id="boom">More confetti 🎉</button><button id="fw">Fireworks 🎆</button></div>
+<p class="hint" style="margin-top:40px">Made with love 💝</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=['#ffcf6b','#f6b9a8','#ff6b8a','#b82a52','#fff4ee','#ffe29a'];
+
+/* stars */
+const st=$('stars'),sx=st.getContext('2d');let pts=[];
+function sz(){st.width=innerWidth;st.height=innerHeight;pts=Array.from({length:110},()=>({x:Math.random()*st.width,y:Math.random()*st.height,r:Math.random()*1.5+.3,p:Math.random()*6}))}
+sz();addEventListener('resize',sz);
+function stars(t){sx.clearRect(0,0,st.width,st.height);for(const s of pts){sx.globalAlpha=.3+.7*Math.abs(Math.sin(t/1000+s.p));sx.fillStyle='#ffe9d6';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}if(!reduce)requestAnimationFrame(stars)}
+requestAnimationFrame(stars);
+
+/* particles: confetti + fireworks */
+const fx=document.createElement('canvas');fx.id='fx';document.body.appendChild(fx);const fc=fx.getContext('2d');let bits=[],run=false;
+function fit(){fx.width=innerWidth;fx.height=innerHeight}fit();addEventListener('resize',fit);
+function go(){if(!run){run=true;requestAnimationFrame(tick)}}
+function confetti(n=180,x=fx.width/2,y=fx.height*.5){if(reduce)return;for(let i=0;i<n;i++)bits.push({k:0,x:x+(Math.random()-.5)*120,y,vx:(Math.random()-.5)*18,vy:-Math.random()*17-4,w:6+Math.random()*6,h:9+Math.random()*8,a:Math.random()*6,va:(Math.random()-.5)*.3,c:C[i%C.length],l:0});go()}
+function firework(){if(reduce)return;const x=fx.width*(.2+Math.random()*.6),y=fx.height*(.15+Math.random()*.3),c=C[Math.floor(Math.random()*C.length)];for(let i=0;i<90;i++){const a=i/90*Math.PI*2,s=2+Math.random()*5;bits.push({k:1,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,l:0})}go()}
+function tick(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.y<fx.height+40&&b.l<(b.k?90:420));for(const b of bits){b.l++;if(b.k){b.vx*=.97;b.vy=b.vy*.97+.06;b.x+=b.vx;b.y+=b.vy;fc.globalAlpha=1-b.l/90;fc.fillStyle=b.c;fc.beginPath();fc.arc(b.x,b.y,2.2,0,7);fc.fill()}else{b.vy+=.35;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;fc.globalAlpha=1;fc.save();fc.translate(b.x,b.y);fc.rotate(b.a);fc.fillStyle=b.c;fc.fillRect(-b.w/2,-b.h/2,b.w,Math.cos(b.a*3)*b.h);fc.restore()}}fc.globalAlpha=1;if(bits.length)requestAnimationFrame(tick);else run=false}
+
+/* hearts */
+function hearts(n=14){if(reduce)return;const e=['❤️','💖','💕','✨','🎈','💝'];for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=e[i%e.length];h.style.left=Math.random()*95+'vw';h.style.setProperty('--dx',(Math.random()-.5)*160+'px');h.style.setProperty('--r',(Math.random()-.5)*90+'deg');h.style.animationDuration=5+Math.random()*4+'s';h.style.fontSize=16+Math.random()*18+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),9500)},i*220)}
+
+/* name */
+const nm=$('nm');
+nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}});
+nm.addEventListener('focus',()=>{if(nm.textContent==='Dear Friend'){const r=document.createRange();r.selectNodeContents(nm);const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+
+/* gift */
+let opened=false;
+function openGift(){if(opened)return;opened=true;$('stage').parentElement.classList.add('opened');$('nmHint').style.visibility='hidden';
+setTimeout(()=>{confetti(240,fx.width/2,fx.height*.55);hearts(16)},500);setTimeout(()=>confetti(160,fx.width*.25,fx.height*.6),1100);setTimeout(()=>confetti(160,fx.width*.75,fx.height*.6),1300);setTimeout(firework,1800);setTimeout(firework,2300)}
+$('openBtn').addEventListener('click',openGift);$('box').addEventListener('click',openGift);
+$('next').addEventListener('click',()=>$('photo').scrollIntoView({behavior:'smooth'}));
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector&&e.target.querySelector('.polaroid'))hearts(10)}},{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* candles */
+$('candles').innerHTML=[0,1,2,3,4].map(i=>{const x=82+i*34,c=i%2?'#ffcf6b':'#fff2ec';return `<rect x="${x-5}" y="56" width="10" height="42" rx="3" fill="${c}"/><path d="M${x-5} 64l10-6M${x-5} 76l10-6M${x-5} 88l10-6" stroke="#b82a52" stroke-width="2"/><g class="flame"><circle cx="${x}" cy="40" r="15" fill="#ffcf6b" opacity=".22"/><ellipse cx="${x}" cy="42" rx="7" ry="13" fill="#ffa62b"/><ellipse cx="${x}" cy="45" rx="3.5" ry="7" fill="#fff6c0"/></g><circle class="smoke" cx="${x}" cy="44" r="6" fill="#ddd"/>`}).join('');
+
+/* message */
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const lines=()=>{const n=nm.textContent.trim()||'Friend';return[
+`Happy birthday, ${n}! 🎂`,
+`Thank you for every laugh, every crazy memory and every moment you were there when it mattered. Life is so much brighter with you in it.`,
+`May this new year bring you success in everything you do, good health, endless happiness and dreams that come true one by one.`,
+`Stay as beautiful, kind and amazing as you are. Enjoy your day to the fullest, you deserve the whole world! 💖`]};
+let tm;
+function typeWish(){clearTimeout(tm);const m=$('msg');m.innerHTML='';$('sig').textContent='';const ls=lines();
+if(reduce){m.innerHTML=ls.map(l=>`<p>${esc(l)}</p>`).join('');$('sig').textContent='With love, your friend';return}
+let li=0,ci=0,p=null;const cur=document.createElement('span');cur.className='cur';
+(function step(){if(li>=ls.length){cur.remove();$('sig').textContent='With love, your friend';return}
+if(!p){p=document.createElement('p');m.appendChild(p)}const ch=[...ls[li]];p.textContent=ch.slice(0,++ci).join('');p.appendChild(cur);
+if(ci>=ch.length){li++;ci=0;p=null;tm=setTimeout(step,450)}else tm=setTimeout(step,26)})()}
+let out=false;const cake=$('cake');
+function blow(){if(out){cake.classList.remove('out');out=false;$('ch').textContent='Tap the cake to blow out the candles';return}
+cake.classList.add('out');out=true;$('ch').textContent='Wish made! ✨ (tap again to relight)';confetti(220);setTimeout(firework,400);setTimeout(firework,900);hearts(12);typeWish()}
+cake.addEventListener('click',blow);cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+$('boom').addEventListener('click',()=>confetti(220));
+$('fw').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(firework,i*350)});
+}
+</script>
+</body>
+</html>
